@@ -92,7 +92,7 @@ def predict():
         output, _ = model(inputs_tensor, h)
         score = output.item()
         
-    prediction = "Spam" if score >= 0.5 else "Not Spam"
+    prediction = "Possible Phishing" if score >= 0.5 else "Not Phishing"
     confidence = score if score >= 0.5 else 1 - score
     
     return jsonify({
